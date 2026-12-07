@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# LaTeX build files. The calibration log under results/ is a result, not a build file.
+*.aux
+*.log
+!results/conv_dvs/conv_dvs_search.log
+!results/conv_dvs/combined_afdc.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Local leftovers. Not part of the paper.
+docs/threshold_leak_improvement_research.md
+src/convlif.py
+tests/test_convlif.py
+train_conv_checkpoint.py
+
+# Official dataset archives and unpacked event trees (~6 GB).
+# Download them separately; see README.md.
+data/*.zip
+data/*.tar.gz
+data/nmnist/
+data/dvs/
+
+# Pre-binned frame tensors. Split indices, labels, and metadata stay in git.
+data/processed/*_frames.npy
+
+# Extracted Overleaf folder. The zip in docs/ is the committed upload.
+docs/Overleaf_Sections_3_4_Submission/
+
+# Local course handouts, literature files, and third-party PDFs.
+/Assignment 2 Guidelines_ Full Top-Journal Quality Paper Submission on Nature-Inspired Algorithms.pdf
+/Detailed Guideline.pdf
+/1-s2.0-S0925231224012542-main.pdf
+/Derivative_Free_Calibration_of_Spiking_Neural_Network_Threshold.pdf
+/SNN calibration final 2.pdf
+/PRISMA_2020_SNN_Tuning_Literature_Master_rev2b.xlsx
+/Related_Work_SNN_Threshold_Leak_Calibration.docx
+/related_work_source_notes.md
+/scopus_search_audit_2026-11-23.md
