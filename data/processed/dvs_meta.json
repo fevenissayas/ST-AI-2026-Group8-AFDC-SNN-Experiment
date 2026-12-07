@@ -1,0 +1,58 @@
+{
+  "dataset": "DVS128 Gesture",
+  "sensor": [
+    128,
+    128,
+    2
+  ],
+  "pool": 2,
+  "grid": [
+    64,
+    64
+  ],
+  "n_bins": 10,
+  "time_unit_detected": "ms",
+  "window_seconds": 6,
+  "bin_width_in_file_units": 600,
+  "bin_us": 600000,
+  "window_us": 6000000,
+  "din": 8192,
+  "n_train_files": 1077,
+  "n_test_files": 264,
+  "n_fit": 967,
+  "n_val": 110,
+  "events_in_window_train": 336862366,
+  "events_valid_xy_train": 389769750,
+  "events_in_window_test": 92310729,
+  "events_valid_xy_test": 109701735,
+  "window_fraction_train": 0.8642599021601856,
+  "window_fraction_test": 0.8414700916079404,
+  "split_seed": 2026,
+  "val_fraction": 0.1,
+  "classes": 11,
+  "source": "tonic preprocessed IBM DVS Gesture, read from the compressed archives",
+  "bin_occupancy_train": [
+    0.394724386316156,
+    0.37300913181145545,
+    0.36106698293871864,
+    0.35479549312325903,
+    0.345935137933786,
+    0.33716693052895774,
+    0.3273986986420613,
+    0.31125572155002323,
+    0.28920769226584264,
+    0.2524284851584262
+  ],
+  "bin_occupancy_test": [
+    0.42765854344223486,
+    0.4050376198508523,
+    0.3907156279592803,
+    0.3854656797466856,
+    0.37140678636955493,
+    0.36935471043442236,
+    0.3568827311197917,
+    0.3522329619436553,
+    0.33626718232125946,
+    0.29399894945549243
+  ]
+}
