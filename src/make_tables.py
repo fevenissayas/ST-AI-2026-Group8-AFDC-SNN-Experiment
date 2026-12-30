@@ -5,6 +5,7 @@
 They go to output/ieee/ and output/springer/, with the same names as in the Overleaf packages in docs/.
 """
 
+import json
 import sys
 from pathlib import Path
 
@@ -16,6 +17,7 @@ from study_report import collect, compare, fitness, goals, load_states
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "output"
+SECOND_RUN = ROOT / "results" / "with_training_examples"
 
 RIVALS = ("standard_de", "pso", "bo", "cma_es")
 OTHERS = ("nsga2", "one_factor", "threshold_balancing", "sg_threshold")
@@ -224,6 +226,30 @@ def ablation(networks):
     write("ablation", lines)
 
 
+def calibration_data(networks, folder):
+    """The second run, on validation and training examples, against the same searches on validation examples only."""
+    def read(path):
+        name, state = path.name.split("_")[0], json.loads(path.read_text())
+        return (name, state["network"]["train_seed"]), collect(name, state)
+
+    before = {(key[0], state["network"]["train_seed"]): results for key, (state, results, *_) in networks.items()}
+    before.update(read(path) for path in folder.glob("validation_only/*_results.json"))
+    after = dict(read(path) for name in DATASETS for path in sorted(folder.glob(f"{name}*_results.json"))
+                 if path.name.split("_")[1] in ("results.json", "net2", "net3"))
+    groups = [("All twelve networks", list(after), ("afdc", *RIVALS))]
+    groups += [(DATASETS[name], [key for key in after if key[0] == name], ("afdc", "pso")) for name in DATASETS]
+    lines = []
+    for number, (title, keys, methods) in enumerate(groups):
+        lines += [r"\midrule"] * (number > 0) + [block(title, 7)]
+        for method in methods:
+            row = [NAMES[method]]
+            for results in (before, after):
+                saved, lost = ([results[key][method][m][:10].mean() for key in keys] for m in ("saved", "lost"))
+                row += [f"{np.mean(saved):.1f}", f"{np.mean(lost):.2f}", f"{sum(x > 1 for x in lost)} of {len(keys)}"]
+            lines.append(" & ".join(row) + r" \\")
+    write("calibration_data", lines)
+
+
 def limits_of(name, states):
     """[(title, limit in points, {method: results}, budget ratio)] on network 1, searches 0 to 9."""
     main, found = dict(states[name][""], planned_seeds=10), []
@@ -357,6 +383,7 @@ if __name__ == "__main__":
     for make in (datasets, tries, early, appendix, by_network, unseen, fitness_table, ablation, rates, seconds):
         make(networks)
     limits(states)
+    calibration_data(networks, SECOND_RUN)
     for version in VERSIONS:
         figures(networks, states, version)
     print_text_numbers(networks)
